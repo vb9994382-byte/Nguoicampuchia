@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Người Sét</title>
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+  <main>
+    <h1>Người Sét</h1>
+
+    <div id="status" class="badge loading">Đang tải mô hình AI...</div>
+    <p id="message">Bấm "Bật camera" để bắt đầu.</p>
+
+    <button id="startBtn" type="button">Bật camera</button>
+    <button id="stopBtn" type="button" hidden>Tắt camera</button>
+
+    <p id="hand">Tay: --</p>
+    <p id="gesture">Cử chỉ: --</p>
+
+    <div id="stage" class="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <ul class="legend">
+      <li><b>5 ngón</b>: điện lan dần khắp bàn tay</li>
+      <li><b>10 ngón</b> (2 tay): điện bùng lên, đưa 2 tay lại gần thì tia điện kéo vào nhau</li>
+      <li><b>1 ngón</b>: quả cầu điện to dần rồi phát nổ</li>
+      <li><b>2 ngón</b>: chữ "vinh" viết bằng điện</li>
+      <li><b>3 ngón</b>: điện đổi màu</li>
+      <li><b>4 ngón</b> (gập ngón cái): quả cầu điện khổng lồ. Giữ hoặc giơ 5 ngón, <b>nắm tay</b> để nổ, giơ 4 ngón lần nữa để tắt</li>
+    </ul>
+
+    <p class="note">Ảnh từ camera chỉ được xử lý ngay trên máy bạn, không gửi lên máy chủ.</p>
+  </main>
+
+  <script type="module" src="app.js?v=8"></script>
+</body>
+</html>

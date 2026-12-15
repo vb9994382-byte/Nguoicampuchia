@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, system-ui, sans-serif;
+  background: #0b0d14;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+}
+main { width: 100%; max-width: 480px; text-align: center; padding: 24px 0; }
+h1 { font-size: 1.6rem; margin-bottom: 12px; }
+
+.badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: #444;
+}
+.badge.loading { background: #8a6d00; }
+.badge.waiting { background: #2f5d8a; }
+.badge.detected { background: #1f7a3d; }
+.badge.error { background: #a32035; }
+
+#message { min-height: 3em; color: #ccd6ff; }
+#hand { font-size: 1.1rem; font-weight: 600; margin: 12px 0 4px; }
+#gesture { font-size: 0.85rem; color: #9aa6c9; margin: 0 0 12px; min-height: 1.4em; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  min-height: 200px;
+}
+.stage video {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scaleX(-1);
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+/* Rung nhẹ khi quả cầu điện khổng lồ phát nổ */
+.stage.shake { animation: stageShake 0.5s linear; }
+@keyframes stageShake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-6px, 3px); }
+  25% { transform: translate(5px, -4px); }
+  40% { transform: translate(-4px, -3px); }
+  55% { transform: translate(4px, 4px); }
+  70% { transform: translate(-3px, 2px); }
+  85% { transform: translate(2px, -2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage.shake { animation: none; }
+}
+
+button {
+  margin: 8px 4px 0;
+  padding: 14px 24px;
+  font-size: 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: #3d6bff;
+  color: #fff;
+}
+button[hidden] { display: none; }
+
+.legend {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  text-align: left;
+  font-size: 0.85rem;
+  color: #9aa6c9;
+  line-height: 1.7;
+}
+.legend b { color: #8fd0ff; }
+.note { margin-top: 20px; font-size: 0.8rem; color: #7c87a8; }
